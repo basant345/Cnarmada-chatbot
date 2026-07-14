@@ -1,0 +1,31 @@
+Flask==3.0.3
+flask-cors==4.0.1
+gunicorn==22.0.0
+python-dotenv==1.0.1
+
+# PDF / DOCX text extraction
+# Version left flexible (not pinned to an exact patch) so pip picks whichever
+# release has a prebuilt wheel for your Python version — older exact pins can
+# force a from-source build that requires a C++ compiler (Visual Studio on
+# Windows). If you still hit a build-from-source error, switch to Python 3.11
+# or 3.12 for your venv, which has the widest wheel coverage.
+PyMuPDF>=1.24.13
+python-docx==1.1.2
+
+# Embeddings — ONNX runtime based, no PyTorch, low memory footprint (Render free tier safe)
+fastembed==0.3.4
+
+# Vector search — same flexible-version reasoning as PyMuPDF above
+faiss-cpu>=1.8.0.post1
+numpy>=1.26.4,<2.0.0
+
+# LLM providers (only the one(s) selected via LLM_PROVIDER / LLM_FALLBACK_PROVIDERS are called at runtime)
+# Minimum versions chosen to avoid a known bug where older client releases
+# pass a 'proxies' argument that newer httpx versions no longer accept
+# (surfaces as: "Client.__init__() got an unexpected keyword argument 'proxies'").
+groq>=0.11.0
+openai>=1.55.3
+# google-generativeai (legacy SDK) is deprecated/archived by Google — this
+# project uses the current unified SDK instead.
+google-genai>=0.3.0
+requests==2.32.3

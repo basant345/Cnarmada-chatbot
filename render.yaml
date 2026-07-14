@@ -1,0 +1,48 @@
+services:
+  # -------------------- Backend: Flask RAG API --------------------
+  - type: web
+    name: cnarmada-chatbot-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt && python -m rag.ingest"
+    startCommand: "gunicorn wsgi:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_FALLBACK_PROVIDERS
+        value: groq
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: EMBEDDING_PROVIDER
+        value: fastembed
+      - key: EMBEDDING_MODEL
+        value: BAAI/bge-small-en-v1.5
+      - key: TOP_K
+        value: "5"
+      - key: MIN_SIMILARITY
+        value: "0.25"
+      - key: CHUNK_SIZE
+        value: "900"
+      - key: CHUNK_OVERLAP
+        value: "150"
+      - key: EMBED_BATCH_SIZE
+        value: "16"
+      # Set this to your Netlify site's URL once you have it, e.g.
+      # https://cnarmada-chatbot.netlify.app — "*" works but is looser
+      # than necessary once you know the final frontend URL.
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_TOKEN
+        sync: false
+
+# NOTE: the frontend is deployed separately on Netlify (see DEPLOYMENT.md),
+# not through this Render blueprint. This file only provisions the backend.
